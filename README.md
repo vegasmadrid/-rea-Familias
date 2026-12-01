@@ -31,6 +31,7 @@ Plugin de WordPress para el Área de Familias del Colegio Casa de la Virgen (`fa
   - **Mis hijos**: curso, etapa, tutor/a (con foto) y botón a su espacio de aula.
   - **Mis datos**: **teléfono de emergencia y dirección de cada padre/madre**, editables. Se guardan al momento en el Área de Profesores, que avisa por correo al tutor/a y a Secretaría.
   - **Espacios de aula**, **Reservar un servicio** y **Enlaces de interés** (configurables).
+  - **Ayuda**: instrucciones paso a paso con capturas (`assets/img/ayuda/`) para entrar, Mis hijos, Mis datos, reservar y anular servicios, espacios de aula y preguntas frecuentes. Al final sale el **contacto para dudas** (Panel de familias › Ayuda para las familias). Se puede enlazar a un apartado concreto: `#ayuda-reservar`, `#ayuda-dudas`…
 - Si falta el teléfono de emergencia de algún padre/madre, se muestra arriba un aviso (texto configurable) con un botón para completar los datos, y la pestaña **Mis datos** se marca hasta que se rellene.
 - Los datos de alumnos y familias viven en el Área de Profesores; aquí solo se piden los de la familia que ha iniciado sesión (por su correo).
 

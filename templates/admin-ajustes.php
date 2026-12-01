@@ -37,7 +37,7 @@ $af_page_select = function ($name, $selected, $empty) use ($pages) {
     $af_mapa = array(
         array(__('Página de acceso y de inicio, solo cuentas del colegio, restringir la web, mantenimiento, logotipo y textos del acceso', 'area-familias'), __('Aquí mismo, más abajo', 'area-familias')),
         array(__('Dirección y clave del Área de Profesores (sin ella no funcionan el panel, las reservas ni la matrícula)', 'area-familias'), $af_l('area-familias', __('Aquí mismo: Conexión con el Área de Profesores', 'area-familias'), 'af-conexion')),
-        array(__('Lo que ve cada familia en su panel: saludo, opciones, aviso del teléfono y enlaces', 'area-familias'), $af_l('area-familias-panel', __('Panel de familias', 'area-familias'))),
+        array(__('Lo que ve cada familia en su panel: saludo, opciones, aviso del teléfono, enlaces y contacto de la Ayuda', 'area-familias'), $af_l('area-familias-panel', __('Panel de familias', 'area-familias'))),
         array(__('Servicios que se pueden reservar: horarios, precios, plazos, preguntas y días sin clase', 'area-familias'), $af_l('area-familias-reservas', __('Reservas de servicios', 'area-familias'))),
         array(__('Matrícula online: plazo, página, curso escolar, cursos, textos e información legal', 'area-familias'), $af_l('area-familias-matricula', __('Nuevas familias', 'area-familias'))),
         array(__('Cómo se ven los espacios de aula de Google Chat', 'area-familias'), $af_l('area-familias-espacios', __('Espacios de aula', 'area-familias'))),

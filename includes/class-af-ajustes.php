@@ -65,6 +65,7 @@ class AF_Ajustes {
             'panel_saludo'       => 'Bienvenida al Área de Familias del Colegio Casa de la Virgen.',
             'panel_enlaces'      => '',
             'panel_servicios'    => AF_Panel::servicios_por_defecto(),
+            'panel_ayuda_contacto' => '',
             'panel_aviso_telefono' => 'Por favor, rellena tus datos de contacto: nos falta el teléfono de emergencia de {nombres}. Es muy importante para poder avisaros si ocurre algo.',
         );
     }

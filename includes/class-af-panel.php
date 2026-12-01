@@ -213,6 +213,7 @@ class AF_Panel {
             'panel_saludo'    => isset($_POST['panel_saludo']) ? sanitize_textarea_field(wp_unslash($_POST['panel_saludo'])) : '',
             'panel_enlaces'   => isset($_POST['panel_enlaces']) ? sanitize_textarea_field(wp_unslash($_POST['panel_enlaces'])) : '',
             'panel_aviso_telefono' => isset($_POST['panel_aviso_telefono']) ? sanitize_textarea_field(wp_unslash($_POST['panel_aviso_telefono'])) : '',
+            'panel_ayuda_contacto' => isset($_POST['panel_ayuda_contacto']) ? sanitize_text_field(wp_unslash($_POST['panel_ayuda_contacto'])) : '',
         ));
         AF_Ajustes::flash(__('Panel de familias guardado.', 'area-familias'));
         wp_safe_redirect(admin_url('admin.php?page=area-familias-panel'));

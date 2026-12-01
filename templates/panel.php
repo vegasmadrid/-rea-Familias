@@ -120,6 +120,29 @@ $af_iniciales = function ($n) {
 .afp .afp-padre { border: 1px solid var(--afp-line); border-radius: 14px; padding: 6px 18px 2px; margin: 0 0 16px; }
 .afp .afp-padre legend { padding: 0 8px; font-size: 15px; font-weight: 800; color: var(--afp-navy); }
 .afp .afp-sec-espacios .apdf { padding: 0; max-width: none; }
+.afp .afp-tab-ayuda span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--afp-orange); color: #fff; font-size: 12px; font-weight: 800; }
+.afp .afa-indice { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.afp .afa-indice a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 6px; border: 1px solid var(--afp-line); border-radius: 999px; background: var(--afp-bg); color: var(--afp-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.afp .afa-indice a:hover { border-color: var(--afp-sky); color: var(--afp-navy); }
+.afp .afa-indice a span, .afp .afa-sec h3 > span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--afp-navy); color: #fff; font-size: 12px; font-weight: 800; flex: none; }
+.afp .afa-sec { border-top: 1px solid var(--afp-line); padding: 18px 0 6px; margin-top: 14px; scroll-margin-top: 20px; }
+.afp .afa-sec h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 0; border: 0; font-family: inherit; font-size: 18px; font-weight: 800; color: var(--afp-navy); letter-spacing: 0; text-transform: none; }
+.afp .afa-sec p, .afp .afa-sec li, .afp .afa-sec dd { font-size: 15px; line-height: 1.6; color: #3a3f63; }
+.afp .afa-sec p { margin: 0 0 10px; }
+.afp .afa-sec ol, .afp .afa-sec ul { margin: 0 0 12px; padding-left: 22px; }
+.afp .afa-sec li { margin: 0 0 6px; }
+.afp .afa-sec dl { margin: 0; }
+.afp .afa-sec strong { font-weight: 700; color: var(--afp-ink); }
+.afp .afa-sec dt { margin: 14px 0 2px; font-size: 15px; font-weight: 700; color: var(--afp-ink); }
+.afp .afa-sec dd { margin: 0; }
+.afp .afa-nota { margin: 6px 0 14px; padding: 12px 14px; border-left: 4px solid var(--afp-orange); background: #fff8ec; border-radius: 10px; font-size: 14px; line-height: 1.5; color: #7a4a10; }
+.afp .afa-contacto { margin: 18px 0 4px; padding: 14px 16px; border-radius: 12px; background: var(--afp-bg); border: 1px solid var(--afp-line); font-size: 15px; color: var(--afp-ink); }
+.afp .afa-contacto strong { color: var(--afp-navy); margin-right: 4px; }
+.afp .afa-fig { margin: 12px 0 18px; padding: 0; max-width: 760px; }
+.afp .afa-fig.is-estrecha { max-width: 400px; }
+.afp .afa-fig a { display: block; border: 1px solid var(--afp-line); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 4px 14px rgba(49, 50, 128, .08); }
+.afp .afa-fig img { display: block; width: 100%; height: auto; margin: 0; border: 0; }
+.afp .afa-fig figcaption { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--afp-muted); }
 @media (max-width: 600px) {
     .afp .afp-head { padding: 20px; }
     .afp .afp-hola { font-size: 23px; }
@@ -160,6 +183,7 @@ $af_iniciales = function ($n) {
             <button type="button" class="afp-tab" data-sec="enlaces"><?php esc_html_e('Enlaces de interés', 'area-familias'); ?></button>
         <?php endif; ?>
         <button type="button" class="afp-tab" data-sec="espacios"><?php esc_html_e('Espacios de aula', 'area-familias'); ?></button>
+        <button type="button" class="afp-tab afp-tab-ayuda" data-sec="ayuda"><span aria-hidden="true">?</span> <?php esc_html_e('Ayuda', 'area-familias'); ?></button>
     </nav>
 
     <?php if ($msg) : ?>
@@ -264,6 +288,11 @@ $af_iniciales = function ($n) {
         </div>
     </section>
 
+    <!-- Ayuda -->
+    <section class="afp-sec" id="afp-ayuda" data-sec="ayuda" hidden>
+        <?php include AREA_FAMILIAS_DIR . 'templates/ayuda.php'; ?>
+    </section>
+
     <?php if ($enlaces) : ?>
         <!-- Enlaces de interés -->
         <section class="afp-sec" id="afp-enlaces" data-sec="enlaces" hidden>
@@ -308,7 +337,19 @@ $af_iniciales = function ($n) {
             if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         });
     });
-    if (location.hash) { show(location.hash.slice(1)); }
-    window.addEventListener('hashchange', function () { if (location.hash) { show(location.hash.slice(1)); } });
+    // #ayuda-xxx (a section of the help) opens the Ayuda tab and scrolls to it.
+    var ir = function () {
+        var h = location.hash.slice(1);
+        if (!h) { return; }
+        if (h.indexOf('ayuda-') === 0) {
+            show('ayuda');
+            var t = document.getElementById(h);
+            if (t) { t.scrollIntoView({ block: 'start' }); }
+            return;
+        }
+        show(h);
+    };
+    ir();
+    window.addEventListener('hashchange', ir);
 })();
 </script>

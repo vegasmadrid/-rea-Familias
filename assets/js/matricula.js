@@ -152,6 +152,12 @@
             ponError(el, msg);
             if (msg && !primero) { primero = el; }
         });
+        var motivos = cont.querySelector('[data-decl-motivos]');
+        if (motivos && visible(motivos)) {
+            var ninguno = !$$('[name="decl_motivos[]"]:checked', motivos).length;
+            ponError(motivos.querySelector('input'), ninguno ? 'Marcad por qué firma uno solo de los progenitores.' : '');
+            if (ninguno && !primero) { primero = motivos.querySelector('input'); }
+        }
         if (primero) {
             primero.focus();
             var box = primero.closest('.afm-campo');
@@ -311,6 +317,24 @@
     var soloUno = form.querySelector('[data-solo-uno]');
     var tutor2 = form.querySelector('[data-tutor2]');
     var separados = form.querySelector('[data-separados]');
+    // Declaración responsable when only one parent signs.
+    var declaracion = form.querySelector('[data-declaracion]');
+    var otrasCampo = form.querySelector('[data-decl-otras-campo]');
+    function aplicarOtras() {
+        if (!declaracion || !otrasCampo) { return; }
+        var chk = declaracion.querySelector('[data-decl-otras-check]');
+        var on = !declaracion.hidden && chk && chk.checked;
+        otrasCampo.hidden = !on;
+        var ta = otrasCampo.querySelector('textarea');
+        if (ta) { ta.disabled = !on; ta.required = on; }
+    }
+    form.addEventListener('change', function (ev) {
+        if (ev.target.matches && ev.target.matches('[name="decl_motivos[]"]')) {
+            aplicarOtras();
+            var box = form.querySelector('[data-decl-motivos]');
+            if (box && $$('[name="decl_motivos[]"]:checked').length) { ponError(box.querySelector('input'), ''); }
+        }
+    });
     function aplicarSoloUno() {
         var si = soloUno.checked;
         tutor2.hidden = si;
@@ -318,6 +342,11 @@
         if (separados) {
             separados.hidden = si;
             separados.querySelector('input').disabled = si;
+        }
+        if (declaracion) {
+            declaracion.hidden = !si;
+            $$('input,select,textarea', declaracion).forEach(function (i) { i.disabled = !si; });
+            aplicarOtras();
         }
         $$('[data-copiar-pagador="1"]').forEach(function (b) { b.hidden = si; });
     }

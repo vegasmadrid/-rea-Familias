@@ -40,39 +40,12 @@ if (!defined('ABSPATH')) {
             </div>
 
             <div class="af-card">
-                <h2><span class="dashicons dashicons-randomize"></span> <?php esc_html_e('Conexión con el Área de Profesores', 'area-familias'); ?></h2>
-                <p class="description" style="margin-top:0;"><?php esc_html_e('En el Área de Profesores: Área Profesores › Espacios de Chat › Conexión con el Área Familias. Copia de allí la dirección y la clave.', 'area-familias'); ?></p>
-                <p>
-                    <label for="profesores_url"><strong><?php esc_html_e('Dirección del Área de Profesores', 'area-familias'); ?></strong></label><br>
-                    <input type="url" name="profesores_url" id="profesores_url" class="widefat" value="<?php echo esc_attr($s['profesores_url']); ?>" placeholder="https://profesores.casadelavirgen.es/">
-                </p>
-                <p>
-                    <label for="api_key"><strong><?php esc_html_e('Clave de conexión', 'area-familias'); ?></strong></label><br>
-                    <input type="password" name="api_key" id="api_key" class="widefat" value="" autocomplete="off" placeholder="<?php echo $s['api_key'] !== '' ? esc_attr__('(guardada; déjalo vacío para mantenerla)', 'area-familias') : ''; ?>">
-                </p>
-                <p>
-                    <label for="cache_minutos"><strong><?php esc_html_e('Actualizar los datos cada', 'area-familias'); ?></strong></label>
-                    <input type="number" name="cache_minutos" id="cache_minutos" min="5" max="1440" class="small-text" value="<?php echo esc_attr($s['cache_minutos']); ?>"> <?php esc_html_e('minutos', 'area-familias'); ?>
-                </p>
-
-                <h3><?php esc_html_e('Estado', 'area-familias'); ?></h3>
-                <?php if (is_array($ultima)) : ?>
-                    <p>
-                        <span class="af-pill af-pill-ok"><?php esc_html_e('Datos recibidos', 'area-familias'); ?></span>
-                        <?php printf(
-                            esc_html__('%1$d espacios · curso %2$s · hace %3$s', 'area-familias'),
-                            (int) AF_Espacios::contar($ultima),
-                            esc_html(isset($ultima['curso_escolar']) ? $ultima['curso_escolar'] : '—'),
-                            esc_html(human_time_diff((int) $ultima['recibido'], time()))
-                        ); ?>
-                    </p>
-                <?php else : ?>
-                    <p><span class="af-pill af-pill-warn"><?php esc_html_e('Sin datos todavía', 'area-familias'); ?></span></p>
-                <?php endif; ?>
+                <h2><span class="dashicons dashicons-randomize"></span> <?php esc_html_e('Datos del Área de Profesores', 'area-familias'); ?></h2>
+                <p><?php printf(esc_html__('Los espacios se leen del Área de Profesores. La dirección y la clave de la conexión están en %s.', 'area-familias'), '<a href="' . esc_url(admin_url('admin.php?page=area-familias#af-conexion')) . '"><strong>' . esc_html__('Área Familias › Ajustes › Conexión con el Área de Profesores', 'area-familias') . '</strong></a>'); ?></p>
             </div>
         </div>
 
-        <p><button type="submit" class="button button-primary button-large"><?php esc_html_e('Guardar y comprobar la conexión', 'area-familias'); ?></button></p>
+        <p><button type="submit" class="button button-primary button-large"><?php esc_html_e('Guardar', 'area-familias'); ?></button></p>
     </form>
 
     <p>

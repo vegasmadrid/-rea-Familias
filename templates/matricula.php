@@ -181,7 +181,7 @@ $bloque_hermano = function ($i) use ($campo) {
             <p><?php esc_html_e('Os hemos enviado un correo de confirmación. Secretaría revisará la solicitud y os escribirá para que vengáis al colegio a:', 'area-familias'); ?></p>
             <ul>
                 <li><?php esc_html_e('Firmar la ficha de matrícula y la orden de domiciliación (las imprimimos nosotros con vuestros datos). Tienen que firmar los dos padres o tutores legales.', 'area-familias'); ?></li>
-                <li><?php esc_html_e('Traer los originales del libro de familia (o partida de nacimiento) y del DNI, NIE o pasaporte de los padres o tutores.', 'area-familias'); ?></li>
+                <li><?php esc_html_e('Traer los originales del libro de familia (o partida de nacimiento), del DNI, NIE o pasaporte de los padres o tutores y el certificado de empadronamiento.', 'area-familias'); ?></li>
                 <li><?php esc_html_e('Recoger la cuenta del colegio para entrar en el Área de Familias.', 'area-familias'); ?></li>
             </ul>
         </div>
@@ -273,6 +273,31 @@ $bloque_hermano = function ($i) use ($campo) {
                 <h2><span>2</span> <?php esc_html_e('Padres o tutores legales', 'area-familias'); ?></h2>
                 <?php $bloque_tutor(0); ?>
                 <label class="afm-check"><input type="checkbox" name="solo_un_tutor" value="1" data-solo-uno <?php checked($val('solo_un_tutor') === '1'); ?>> <?php esc_html_e('Solo hay un padre, madre o tutor legal', 'area-familias'); ?></label>
+                <div class="afm-declaracion" data-declaracion hidden>
+                    <h3><?php esc_html_e('Declaración responsable', 'area-familias'); ?></h3>
+                    <p class="afm-help"><?php esc_html_e('Como la matrícula la firmará solo un padre, madre o tutor, tiene que firmar también esta declaración (modelo de la Comunidad de Madrid). Quien firma es el padre, madre o tutor/a 1 de arriba, con su documento.', 'area-familias'); ?></p>
+                    <?php $dm_e = $err('decl_motivos'); $dm_old = isset($old['decl_motivos']) ? (array) $old['decl_motivos'] : array(); ?>
+                    <div class="afm-campo<?php echo $dm_e !== '' ? ' has-error' : ''; ?>" data-decl-motivos>
+                        <fieldset class="afm-radios">
+                            <legend><?php esc_html_e('Declaro que el documento de matrícula está firmado por uno solo de los progenitores debido a:', 'area-familias'); ?> <span class="afm-req">*</span></legend>
+                            <?php foreach (AF_Matricula_Textos::declaracion_motivos() as $dk => $dl) : ?>
+                                <label class="afm-check"><input type="checkbox" name="decl_motivos[]" value="<?php echo esc_attr($dk); ?>" <?php checked(in_array($dk, $dm_old, true)); ?><?php echo $dk === 'otras' ? ' data-decl-otras-check' : ''; ?>> <span><?php echo esc_html($dl); ?></span></label>
+                            <?php endforeach; ?>
+                        </fieldset>
+                        <small class="afm-error" role="alert"><?php echo esc_html($dm_e); ?></small>
+                    </div>
+                    <div data-decl-otras-campo>
+                        <?php $campo('decl_otras', __('Otras circunstancias: especificad cuáles', 'area-familias'), array('type' => 'textarea')); ?>
+                    </div>
+                    <details class="afm-privacidad" open>
+                        <summary><?php esc_html_e('Información sobre protección de datos (Comunidad de Madrid)', 'area-familias'); ?></summary>
+                        <div class="afm-texto afm-texto-rgpd" tabindex="0"><?php echo AF_Matricula_Textos::html($m['declaracion_privacidad']); // phpcs:ignore -- escaped inside ?></div>
+                    </details>
+                    <div class="afm-campo<?php echo $err('decl_leida') !== '' ? ' has-error' : ''; ?>">
+                        <label class="afm-check"><input type="checkbox" name="decl_leida" value="1" required <?php checked($val('decl_leida') === '1'); ?>> <span><?php esc_html_e('He leído la información sobre protección de datos de la declaración responsable.', 'area-familias'); ?> <span class="afm-req">*</span></span></label>
+                        <small class="afm-error" role="alert"><?php echo esc_html($err('decl_leida')); ?></small>
+                    </div>
+                </div>
                 <div data-tutor2>
                     <?php $bloque_tutor(1); ?>
                 </div>
@@ -295,7 +320,7 @@ $bloque_hermano = function ($i) use ($campo) {
                     $campo('convivientes', __('Número de personas que conviven en la casa', 'area-familias'), array('type' => 'number', 'attrs' => 'min="2" max="30" inputmode="numeric"', 'help' => __('Contando al alumno/a.', 'area-familias')));
                     ?>
                 </div>
-                <label class="afm-check" data-separados><input type="checkbox" name="separados" value="1" <?php checked($val('separados') === '1'); ?>> <?php esc_html_e('Los padres están separados y cada uno necesita su propia cuenta del colegio', 'area-familias'); ?></label>
+                <label class="afm-check" data-separados><input type="checkbox" name="separados" value="1" <?php checked($val('separados') === '1'); ?>> <?php esc_html_e('Los padres están separados y cada uno necesita su propia cuenta de correo del colegio', 'area-familias'); ?></label>
 
                 <h3><?php esc_html_e('Hermanos que ya estudian en el colegio', 'area-familias'); ?></h3>
                 <p class="afm-help"><?php esc_html_e('Si no tiene hermanos en el colegio, dejadlo en blanco.', 'area-familias'); ?></p>

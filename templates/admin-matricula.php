@@ -22,7 +22,7 @@ foreach ($niveles as $k => $n) {
     <?php endif; ?>
 
     <?php if (!$conectada) : ?>
-        <div class="notice notice-error"><p><?php esc_html_e('El Área Familias no está conectada con el Área de Profesores (Área Familias › Espacios de aula): las solicitudes no se podrían entregar.', 'area-familias'); ?></p></div>
+        <div class="notice notice-error"><p><?php esc_html_e('El Área Familias no está conectada con el Área de Profesores (Área Familias › Ajustes › Conexión con el Área de Profesores): las solicitudes no se podrían entregar.', 'area-familias'); ?></p></div>
     <?php endif; ?>
 
     <p class="description" style="max-width:820px;"><?php esc_html_e('Las familias nuevas (sin cuenta del colegio) rellenan online los datos de la ficha de matrícula, la reserva de plaza del Primer Ciclo y la orden SEPA. Confirman su correo con un código y la solicitud llega cifrada al Área de Profesores, a la pestaña «Nuevas familias» (Secretaría, Dirección y Administración), desde donde se imprime ya rellena para que la firmen. Aquí no se guarda nada.', 'area-familias'); ?></p>
@@ -106,6 +106,11 @@ foreach ($niveles as $k => $n) {
                     <td><textarea class="large-text code" rows="14" id="proteccion" name="proteccion"><?php echo esc_textarea($m['proteccion']); ?></textarea>
                         <p class="description"><?php esc_html_e('Texto de la Fundación (hoja «Información protección de datos alumnos – Ficha Matrícula»). Las líneas [CONSENTIMIENTO_IMAGENES] y [CONSENTIMIENTO_AMPA] son las casillas «Consiento / No consiento»: si quitas una, ya no se pregunta.', 'area-familias'); ?></p>
                         <p class="description"><?php esc_html_e('Formato: una línea por párrafo; «## » al principio para un título, «- » para una lista, «-- » para un guion dentro de un apartado (nunca sale como casilla) y **texto** para negrita. Si vacías el cuadro y guardas, vuelve el texto original.', 'area-familias'); ?></p></td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="declaracion_privacidad"><?php esc_html_e('Declaración responsable: protección de datos', 'area-familias'); ?></label></th>
+                    <td><textarea class="large-text code" rows="8" id="declaracion_privacidad" name="declaracion_privacidad"><?php echo esc_textarea($m['declaracion_privacidad']); ?></textarea>
+                        <p class="description"><?php esc_html_e('Segunda página de la declaración responsable de la Comunidad de Madrid. Solo se muestra (y se imprime) cuando firma un solo padre, madre o tutor.', 'area-familias'); ?></p></td>
                 </tr>
                 <tr>
                     <th scope="row"><label for="email_titulo"><?php esc_html_e('Asunto del correo con el código', 'area-familias'); ?></label></th>

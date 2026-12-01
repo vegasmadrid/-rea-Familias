@@ -60,17 +60,32 @@ class AF_Matricula {
             'cursos_escolares' => self::proximo_curso(),
             'niveles'          => array_keys(self::niveles()),
             'boton_login'      => '¿Sois una familia nueva? Solicitad aquí la matrícula',
-            'intro'            => 'Rellenad este formulario para solicitar la matrícula en el Colegio Casa de la Virgen. Son los mismos datos que las hojas en papel: cuando Secretaría lo revise, os avisará para venir a firmar la ficha impresa y traer la documentación original (libro de familia y DNI/NIE/pasaporte de los padres o tutores).',
+            'intro'            => 'Rellenad este formulario para solicitar la matrícula en el Colegio Casa de la Virgen. Son los mismos datos que las hojas en papel: cuando Secretaría lo revise, os avisará para venir a firmar la ficha impresa y traer la documentación original (libro de familia, DNI/NIE/pasaporte de los padres o tutores y certificado de empadronamiento).',
             'cerrado'          => 'Ahora mismo no está abierto el plazo de matrícula online. Para cualquier duda, llamad a Secretaría: 914041786.',
             'ideario_url'      => '',
             'info_centro'      => AF_Matricula_Textos::info_centro(),
             'proteccion'       => AF_Matricula_Textos::proteccion(),
+            'declaracion_privacidad' => AF_Matricula_Textos::declaracion_privacidad(),
             'email_titulo'     => 'Código para confirmar la solicitud de matrícula',
+        );
+    }
+
+    /** Default texts of earlier versions: if they were saved unchanged, the current default is used. */
+    private static function textos_antiguos() {
+        return array(
+            'intro' => array('Rellenad este formulario para solicitar la matrícula en el Colegio Casa de la Virgen. Son los mismos datos que las hojas en papel: cuando Secretaría lo revise, os avisará para venir a firmar la ficha impresa y traer la documentación original (libro de familia y DNI/NIE/pasaporte de los padres o tutores).'),
         );
     }
 
     public static function all() {
         $s = get_option(self::OPTION, array());
+        if (is_array($s)) {
+            foreach (self::textos_antiguos() as $k => $viejos) {
+                if (isset($s[$k]) && in_array($s[$k], $viejos, true)) {
+                    unset($s[$k]);
+                }
+            }
+        }
         return array_merge(self::defaults(), is_array($s) ? $s : array());
     }
 
@@ -385,6 +400,24 @@ class AF_Matricula {
             $tutores[] = $tu;
         }
 
+        // Declaración responsable (Comunidad de Madrid): only one parent signs.
+        $declaracion = null;
+        if ($solo_uno) {
+            $mot = AF_Matricula_Textos::declaracion_motivos();
+            $elegidos = array_values(array_intersect(array_keys($mot), isset($p['decl_motivos']) ? array_map('strval', (array) $p['decl_motivos']) : array()));
+            $otras = isset($p['decl_otras']) && is_scalar($p['decl_otras']) ? mb_substr(sanitize_textarea_field((string) $p['decl_otras']), 0, 1000) : '';
+            if (!$elegidos) {
+                $e['decl_motivos'] = __('Marcad por qué firma uno solo de los progenitores.', 'area-familias');
+            }
+            if (in_array('otras', $elegidos, true) && trim($otras) === '') {
+                $e['decl_otras'] = __('Explicad cuáles son las otras circunstancias.', 'area-familias');
+            }
+            if (empty($p['decl_leida'])) {
+                $e['decl_leida'] = __('Hay que leer la información sobre protección de datos de la declaración.', 'area-familias');
+            }
+            $declaracion = array('motivos' => $elegidos, 'otras' => in_array('otras', $elegidos, true) ? $otras : '', 'leida' => current_time('d/m/Y H:i'));
+        }
+
         // Residencia
         $dp = isset($p['domicilio']) && is_array($p['domicilio']) ? $p['domicilio'] : array();
         $dom = array();
@@ -499,6 +532,7 @@ class AF_Matricula {
             'convivientes'  => $conv,
             'hermanos'      => $hermanos,
             'separados'     => !$solo_uno && !empty($p['separados']),
+            'declaracion'   => $declaracion,
             'pago'          => $pago,
             'email_contacto'=> $email,
             'observaciones' => isset($p['observaciones']) && is_scalar($p['observaciones']) ? mb_substr(sanitize_textarea_field((string) $p['observaciones']), 0, 2000) : '',
@@ -515,6 +549,8 @@ class AF_Matricula {
                 'manifestaciones' => AF_Matricula_Textos::manifestaciones(),
                 'proteccion'      => $proteccion,
                 'consentimientos' => $cons,
+                'declaracion_motivos'    => AF_Matricula_Textos::declaracion_motivos(),
+                'declaracion_privacidad' => (string) self::get('declaracion_privacidad'),
             ),
         );
         return array($datos, $e);
@@ -727,6 +763,7 @@ class AF_Matricula {
             'ideario_url'      => isset($p['ideario_url']) ? esc_url_raw($p['ideario_url']) : '',
             'info_centro'      => trim($area('info_centro')) !== '' ? $area('info_centro') : AF_Matricula_Textos::info_centro(),
             'proteccion'       => trim($area('proteccion')) !== '' ? $area('proteccion') : AF_Matricula_Textos::proteccion(),
+            'declaracion_privacidad' => trim($area('declaracion_privacidad')) !== '' ? $area('declaracion_privacidad') : AF_Matricula_Textos::declaracion_privacidad(),
             'email_titulo'     => $txt('email_titulo') !== '' ? $txt('email_titulo') : self::defaults()['email_titulo'],
         );
         $elegidos = isset($p['niveles']) ? array_map('strval', (array) $p['niveles']) : array();

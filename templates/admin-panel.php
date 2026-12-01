@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 ?>
 <div class="wrap af-wrap">
     <h1 class="af-title"><span class="af-badge"><?php esc_html_e('Área Familias', 'area-familias'); ?></span> <?php esc_html_e('Panel de familias', 'area-familias'); ?></h1>
-    <p class="af-lead"><?php esc_html_e('Es la página de inicio de las familias: un saludo y sus opciones (Mis hijos, Mis datos, Reservar un servicio, Enlaces de interés y Espacios de aula). Los datos de los alumnos y las familias se leen del Área de Profesores.', 'area-familias'); ?></p>
+    <p class="af-lead"><?php esc_html_e('Es la página de inicio de las familias: un saludo y sus opciones (Mis hijos, Mis datos, Reservar un servicio, Enlaces de interés, Espacios de aula y Ayuda). Los datos de los alumnos y las familias se leen del Área de Profesores.', 'area-familias'); ?></p>
 
     <?php if ($flash) : ?>
         <div class="notice notice-<?php echo esc_attr($flash['type']); ?> is-dismissible"><p><?php echo esc_html($flash['text']); ?></p></div>
@@ -41,6 +41,12 @@ if (!defined('ABSPATH')) {
             <h2><span class="dashicons dashicons-warning"></span> <?php esc_html_e('Aviso de teléfono de emergencia', 'area-familias'); ?></h2>
             <p class="description"><?php esc_html_e('Se muestra arriba del panel a las familias en las que falta el teléfono de emergencia de algún padre o madre. {nombres} se sustituye por sus nombres.', 'area-familias'); ?></p>
             <textarea name="panel_aviso_telefono" class="large-text" rows="2"><?php echo esc_textarea($s['panel_aviso_telefono']); ?></textarea>
+        </div>
+
+        <div class="af-card">
+            <h2><span class="dashicons dashicons-editor-help"></span> <?php esc_html_e('Ayuda para las familias', 'area-familias'); ?></h2>
+            <p class="description"><?php esc_html_e('El panel tiene una pestaña «Ayuda» con instrucciones y capturas de cada opción. Al final sale este texto de contacto para dudas (si lo dejas vacío: «Llama o escribe a la Secretaría del colegio y te ayudamos.»).', 'area-familias'); ?></p>
+            <input type="text" name="panel_ayuda_contacto" class="large-text" value="<?php echo esc_attr($s['panel_ayuda_contacto']); ?>" placeholder="<?php esc_attr_e('Ej.: Secretaría: 91 000 00 00 · secretaria@casadelavirgen.es (de 9:00 a 14:00)', 'area-familias'); ?>">
         </div>
 
         <div class="af-card">

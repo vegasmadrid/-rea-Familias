@@ -105,6 +105,51 @@ FUNDACIÓN CASA DE LA VIRGEN hace uso de Google Drive por lo cual los datos pued
 TXT;
     }
 
+    /**
+     * Declaración responsable (Comunidad de Madrid) when only one parent signs:
+     * the reasons, as on the paper form.
+     */
+    public static function declaracion_motivos() {
+        return array(
+            'privacion'      => 'Privación al otro progenitor de la patria potestad de los hijos por resolución judicial',
+            'alejamiento'    => 'Orden o sentencia de alejamiento u otras medidas cautelares',
+            'contacto'       => 'Imposibilidad material de contactar con el otro progenitor, por residencia en otro país o desconocimiento de su domicilio',
+            'consentimiento' => 'Consentimiento expreso del otro progenitor para actuar en el ejercicio ordinario de la patria potestad (artículo 156 del Código Civil)',
+            'otras'          => 'Otras circunstancias (especificar)',
+        );
+    }
+
+    /** Second page of the declaración responsable: data-protection information of the Comunidad de Madrid. */
+    public static function declaracion_privacidad() {
+        return <<<'TXT'
+## POLÍTICA DE PRIVACIDAD EN CENTROS DOCENTES PÚBLICOS SOBRE ORIENTACIÓN EDUCATIVA Y PSICOPEDAGÓGICA DE LA COMUNIDAD DE MADRID
+**Información sobre protección de los datos de carácter personal recogidos a efectos de la cumplimentación del informe de Evaluación Psicopedagógica de los alumnos, en cumplimiento de la normativa de Protección de Datos Personales (Reglamento Europeo 2016/679, de 27 de abril de 2016, de Protección de Datos Personales)**
+## Responsable
+Responsables en función del tipo de centro:
+Escuelas públicas infantiles de gestión directa, colegios públicos de educación infantil, primaria y especial:
+- Dirección General de Educación Infantil, Primaria y Especial, C/ Alcalá, 30-32 3ª planta. C. P. 28013. dgeips.educacion@madrid.org
+Institutos de educación secundaria, centros públicos específicos de formación profesional, centros de educación de personas adultas y de enseñanzas de régimen especial:
+- Dirección General de Educación Secundaria, Formación Profesional y Régimen Especial, C/Alcalá, 30-32 3ª planta. C. P. 28013. dg.formacionprofesional@madrid.org
+## Delegado de Protección de Datos
+protecciondatos.educacion@madrid.org
+C/ Alcalá, 32. Planta baja, C.P. 28014, Madrid
+Tel: 917200379 – 917200076 - 917200486
+## Finalidad
+Los datos se tratan para la gestión de la actividad educativa del alumnado a lo largo de su vida académica en las enseñanzas no universitarias, incluyendo datos especialmente protegidos relativos a circunstancias sociales, salud y discapacidad.
+Los datos personales forman parte del expediente académico de cada alumno y se conservarán de forma indefinida con fines de archivo, sin que una vez finalizadas sus enseñanzas puedan tratarse con otros fines, salvo científicos o estadísticos.
+Cuando se realice un informe psicopedagógico previo a la incorporación del alumno a un centro educativo sostenido con fondos públicos de la Comunidad de Madrid, en el caso de que el alumno finalmente no se incorpore a dicho centro, sus datos se mantendrán bloqueados mientras el alumno no se incorpore a un centro educativo público madrileño.
+## Legitimación
+Los centros docentes, los Equipos de Orientación Educativa y Psicopedagógica y la Administración educativa están legitimados para recabar y tratar los datos personales, conforme a lo dispuesto en artículo 6.1, letra a) del Reglamento Europeo 2016/679 de Protección de Datos Personales y a la disposición adicional vigesimotercera de la Ley Orgánica 2/2006, de 3 de mayo, de Educación.
+## Destinatarios
+Los datos de carácter personal podrán ser comunicados, velando por que sean los mínimos imprescindibles a las Consejerías competentes en materia de Asuntos Sociales y de Sanidad.
+## Derechos
+El alumno o sus padres/madres/Representantes Legales pueden ejercitar, si lo desean, los derechos de acceso y rectificación de datos, así como solicitar que se limite el tratamiento de sus datos personales u oponerse al mismo, dentro de lo dispuesto en la normativa vigente, dirigiendo una solicitud a la Dirección General responsable del tratamiento o al Delegado de Protección de Datos de la Consejería de Educación, Universidades, Ciencia y Portavocía, por el registro electrónico, https://tramita.comunidad.madrid/prestacion-social/ejercicio-derechos-proteccion-datos, de la Comunidad de Madrid.
+Además, en caso de disconformidad con el tratamiento de los datos personales, podrán interponer una reclamación ante la Agencia Española de Protección de Datos mediante escrito (C/ Jorge Juan, 6, 28001-Madrid) o formulario en su Sede electrónica.
+## Más información
+Puede consultar, adicional y detalladamente, la información y normativa aplicable en materia de protección de datos en la web de la Agencia Española de Protección de Datos https://www.aepd.es/ Además, en la web www.madrid.org/protecciondedatos de la Comunidad de Madrid, podrá consultar diversos aspectos sobre la protección de datos personales.
+TXT;
+    }
+
     /** Markers present in a text ("CONSENTIMIENTO_IMAGENES"…). */
     public static function marcas($texto) {
         preg_match_all('/^\s*\[([A-Z_]+)\]\s*$/m', (string) $texto, $m);

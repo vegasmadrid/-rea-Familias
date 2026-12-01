@@ -26,6 +26,7 @@ class AF_Ajustes {
 
     private function __construct() {
         add_action('admin_menu', array($this, 'register_menu'));
+        add_action('admin_menu', array($this, 'ordenar_menu'), 999);
         add_action('admin_post_af_save_ajustes', array($this, 'handle_save'));
         add_action('init', array(__CLASS__, 'maybe_upgrade'), 1);
     }
@@ -64,6 +65,7 @@ class AF_Ajustes {
             'panel_saludo'       => 'Bienvenida al Área de Familias del Colegio Casa de la Virgen.',
             'panel_enlaces'      => '',
             'panel_servicios'    => AF_Panel::servicios_por_defecto(),
+            'panel_ayuda_contacto' => '',
             'panel_aviso_telefono' => 'Por favor, rellena tus datos de contacto: nos falta el teléfono de emergencia de {nombres}. Es muy importante para poder avisaros si ocurre algo.',
         );
     }
@@ -136,6 +138,32 @@ class AF_Ajustes {
         add_submenu_page('area-familias', __('Ajustes', 'area-familias'), __('Ajustes', 'area-familias'), 'manage_options', 'area-familias', array($this, 'render_page'));
     }
 
+    /**
+     * Menu order: Ajustes (with the connection), then what the families see.
+     */
+    public function ordenar_menu() {
+        global $submenu;
+        if (empty($submenu['area-familias'])) {
+            return;
+        }
+        $orden = array('area-familias', 'area-familias-panel', 'area-familias-reservas', 'area-familias-matricula', 'area-familias-espacios');
+        $por = array();
+        foreach ($submenu['area-familias'] as $item) {
+            $por[$item[2]] = $item;
+        }
+        $nuevo = array();
+        foreach ($orden as $slug) {
+            if (isset($por[$slug])) {
+                $nuevo[] = $por[$slug];
+                unset($por[$slug]);
+            }
+        }
+        if (isset($nuevo[0]) && $nuevo[0][2] === 'area-familias') {
+            $nuevo[0][0] = __('Ajustes y conexión', 'area-familias');
+        }
+        $submenu['area-familias'] = array_merge($nuevo, array_values($por));
+    }
+
     public function render_page() {
         if (!current_user_can('manage_options')) {
             return;
@@ -144,6 +172,7 @@ class AF_Ajustes {
         $flash = self::get_flash();
         $pages = get_pages(array('sort_column' => 'post_title'));
         $nextend = class_exists('NextendSocialLogin');
+        $ultima = get_option(AF_Espacios::ULTIMA);
         include AREA_FAMILIAS_DIR . 'templates/admin-ajustes.php';
     }
 

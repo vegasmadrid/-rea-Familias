@@ -17,6 +17,10 @@ Plugin de WordPress para el Área de Familias del Colegio Casa de la Virgen (`fa
 - Textos de la pantalla de acceso, logotipo y tribanda.
 - **Modo mantenimiento**: mientras está activo, las familias van al iniciar sesión a la página que elijas (por ejemplo, la página de inicio antigua) y en ella no se inserta nada. Los editores y administradores siguen viendo el panel nuevo, con un aviso, para poder probar los cambios.
 
+### Menú y dónde está cada ajuste
+- El menú *Área Familias* va en este orden: **Ajustes y conexión**, Panel de familias, Reservas de servicios, Nuevas familias y Espacios de aula.
+- **Ajustes y conexión** empieza con la tabla **«¿Dónde se cambia cada cosa?»** y termina con la **Conexión con el Área de Profesores** (dirección, clave, cada cuántos minutos se actualizan los datos y el botón para comprobarla). Antes estaba en *Espacios de aula*; la usan el panel, las reservas y la matrícula.
+
 ### Área Familias › Espacios de aula
 - Los espacios de Google Chat de cada aula se muestran como la opción **Espacios de aula** del panel de la familia (ya no es una página aparte).
 - Los datos se **leen del Área de Profesores** (cursos, tutores con foto, promociones anteriores), así que siempre están actualizados. Se guardan en caché (60 minutos por defecto) y, si el Área de Profesores no responde, se muestra la última copia recibida.
@@ -49,15 +53,15 @@ Plugin de WordPress para el Área de Familias del Colegio Casa de la Virgen (`fa
 - En el navegador de la familia se guarda un borrador por si cierran la página (sin números de documento ni IBAN); se borra al terminar.
 - Ajustes: página del formulario, plazo abierto o cerrado, curso escolar (uno o varios), cursos que se pueden pedir, textos, enlace al Proyecto Educativo y al RRI, y los textos de **información del centro** y de **protección de datos** (transcritos de las hojas en papel; se pueden editar: `## ` título, `- ` lista, `**negrita**`; las líneas `[CONSENTIMIENTO_IMAGENES]` y `[CONSENTIMIENTO_AMPA]` son las casillas). Con cada solicitud se envía el texto exacto que la familia ha aceptado.
 - Cuando Secretaría completa la matrícula, la familia y sus hijos se dan de alta en el Área de Profesores. Si el alumno empieza más adelante, en **Mis hijos** sale con el aviso *«Se incorpora al colegio el …»* (sin tutor ni espacio de aula todavía) y no se le pueden reservar servicios hasta ese día.
-- Requiere el Área de Profesores 1.29.0 o posterior.
+- Requiere el Área de Profesores 1.30.0 o posterior.
 
 ## Instalación
 
 1. Sube la carpeta del plugin a `wp-content/plugins/area-familias` y actívalo.
 2. Necesita **Nextend Social Login** con el proveedor de Google configurado (igual que el Área de Profesores).
 3. En **Área Familias › Ajustes** elige la página de login y la de inicio.
-4. En el **Área de Profesores** (versión 1.6.0 o posterior): *Área Profesores › Espacios de Chat › Conexión con el Área Familias* › **Activar y generar clave**.
-5. En **Área Familias › Espacios de aula** pega la dirección del Área de Profesores y la clave y pulsa **Guardar y comprobar la conexión**.
+4. En el **Área de Profesores**: *Área Profesores › Conexiones › Conexión con el Área Familias* › **Activar y generar clave**.
+5. En **Área Familias › Ajustes y conexión › Conexión con el Área de Profesores** pega la dirección del Área de Profesores y la clave y pulsa **Guardar y comprobar la conexión**.
 6. Para la matrícula online: crea una página vacía (p. ej. *Matrícula*), elígela en **Área Familias › Nuevas familias**, revisa los textos y marca **Plazo abierto**.
 
 ## Conexión con el Área de Profesores

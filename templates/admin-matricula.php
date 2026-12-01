@@ -22,7 +22,7 @@ foreach ($niveles as $k => $n) {
     <?php endif; ?>
 
     <?php if (!$conectada) : ?>
-        <div class="notice notice-error"><p><?php esc_html_e('El Área Familias no está conectada con el Área de Profesores (Área Familias › Espacios de aula): las solicitudes no se podrían entregar.', 'area-familias'); ?></p></div>
+        <div class="notice notice-error"><p><?php esc_html_e('El Área Familias no está conectada con el Área de Profesores (Área Familias › Ajustes › Conexión con el Área de Profesores): las solicitudes no se podrían entregar.', 'area-familias'); ?></p></div>
     <?php endif; ?>
 
     <p class="description" style="max-width:820px;"><?php esc_html_e('Las familias nuevas (sin cuenta del colegio) rellenan online los datos de la ficha de matrícula, la reserva de plaza del Primer Ciclo y la orden SEPA. Confirman su correo con un código y la solicitud llega cifrada al Área de Profesores, a la pestaña «Nuevas familias» (Secretaría, Dirección y Administración), desde donde se imprime ya rellena para que la firmen. Aquí no se guarda nada.', 'area-familias'); ?></p>

@@ -2,7 +2,7 @@
 /**
  * Admin: Área Familias › Ajustes
  *
- * Variables: $s, $flash, $pages, $nextend
+ * Variables: $s, $flash, $pages, $nextend, $ultima
  */
 
 if (!defined('ABSPATH')) {
@@ -28,6 +28,33 @@ $af_page_select = function ($name, $selected, $empty) use ($pages) {
     <?php if (!$nextend) : ?>
         <div class="notice notice-warning"><p><?php esc_html_e('No está activo el plugin Nextend Social Login: el botón de acceso con Google lo necesita (igual que en el Área de Profesores).', 'area-familias'); ?></p></div>
     <?php endif; ?>
+
+
+    <?php
+    $af_l = function ($slug, $texto, $anchor = '') {
+        return '<a href="' . esc_url(admin_url('admin.php?page=' . $slug) . ($anchor !== '' ? '#' . $anchor : '')) . '"><strong>' . esc_html($texto) . '</strong></a>';
+    };
+    $af_mapa = array(
+        array(__('Página de acceso y de inicio, solo cuentas del colegio, restringir la web, mantenimiento, logotipo y textos del acceso', 'area-familias'), __('Aquí mismo, más abajo', 'area-familias')),
+        array(__('Dirección y clave del Área de Profesores (sin ella no funcionan el panel, las reservas ni la matrícula)', 'area-familias'), $af_l('area-familias', __('Aquí mismo: Conexión con el Área de Profesores', 'area-familias'), 'af-conexion')),
+        array(__('Lo que ve cada familia en su panel: saludo, opciones, aviso del teléfono y enlaces', 'area-familias'), $af_l('area-familias-panel', __('Panel de familias', 'area-familias'))),
+        array(__('Servicios que se pueden reservar: horarios, precios, plazos, preguntas y días sin clase', 'area-familias'), $af_l('area-familias-reservas', __('Reservas de servicios', 'area-familias'))),
+        array(__('Matrícula online: plazo, página, curso escolar, cursos, textos e información legal', 'area-familias'), $af_l('area-familias-matricula', __('Nuevas familias', 'area-familias'))),
+        array(__('Cómo se ven los espacios de aula de Google Chat', 'area-familias'), $af_l('area-familias-espacios', __('Espacios de aula', 'area-familias'))),
+        array(__('Google, cuentas de las familias, solicitudes de matrícula, avisos por correo y datos de alumnos y familias', 'area-familias'), __('En el Área de Profesores (Área Profesores › Configuración)', 'area-familias')),
+    );
+    ?>
+    <div class="af-card" id="af-mapa">
+        <h2><span class="dashicons dashicons-location-alt"></span> <?php esc_html_e('¿Dónde se cambia cada cosa?', 'area-familias'); ?></h2>
+        <table class="widefat striped">
+            <thead><tr><th><?php esc_html_e('Qué quieres cambiar', 'area-familias'); ?></th><th style="width:36%"><?php esc_html_e('Dónde', 'area-familias'); ?></th></tr></thead>
+            <tbody>
+                <?php foreach ($af_mapa as $af_f) : ?>
+                    <tr><td><?php echo esc_html($af_f[0]); ?></td><td><?php echo strpos($af_f[1], '<a ') === 0 ? $af_f[1] : esc_html($af_f[1]); // phpcs:ignore -- escaped above ?></td></tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 
     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
         <input type="hidden" name="action" value="af_save_ajustes">
@@ -147,4 +174,43 @@ $af_page_select = function ($name, $selected, $empty) use ($pages) {
 
         <p><button type="submit" class="button button-primary button-large"><?php esc_html_e('Guardar ajustes', 'area-familias'); ?></button></p>
     </form>
+
+    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <input type="hidden" name="action" value="af_save_conexion">
+        <?php wp_nonce_field('af_save_conexion'); ?>
+            <div class="af-card" id="af-conexion">
+                <h2><span class="dashicons dashicons-randomize"></span> <?php esc_html_e('Conexión con el Área de Profesores', 'area-familias'); ?></h2>
+                <p class="description" style="margin-top:0;"><?php esc_html_e('Une las dos webs: de ahí salen los hijos y datos de cada familia, los espacios de aula, las reservas y la matrícula online. En el Área de Profesores: Área Profesores › Conexiones › Conexión con el Área Familias. Copia de allí la dirección y la clave.', 'area-familias'); ?></p>
+                <p>
+                    <label for="profesores_url"><strong><?php esc_html_e('Dirección del Área de Profesores', 'area-familias'); ?></strong></label><br>
+                    <input type="url" name="profesores_url" id="profesores_url" class="widefat" value="<?php echo esc_attr($s['profesores_url']); ?>" placeholder="https://profesores.casadelavirgen.es/">
+                </p>
+                <p>
+                    <label for="api_key"><strong><?php esc_html_e('Clave de conexión', 'area-familias'); ?></strong></label><br>
+                    <input type="password" name="api_key" id="api_key" class="widefat" value="" autocomplete="off" placeholder="<?php echo $s['api_key'] !== '' ? esc_attr__('(guardada; déjalo vacío para mantenerla)', 'area-familias') : ''; ?>">
+                </p>
+                <p>
+                    <label for="cache_minutos"><strong><?php esc_html_e('Actualizar los datos cada', 'area-familias'); ?></strong></label>
+                    <input type="number" name="cache_minutos" id="cache_minutos" min="5" max="1440" class="small-text" value="<?php echo esc_attr($s['cache_minutos']); ?>"> <?php esc_html_e('minutos', 'area-familias'); ?>
+                </p>
+
+                <h3><?php esc_html_e('Estado', 'area-familias'); ?></h3>
+                <?php if (is_array($ultima)) : ?>
+                    <p>
+                        <span class="af-pill af-pill-ok"><?php esc_html_e('Datos recibidos', 'area-familias'); ?></span>
+                        <?php printf(
+                            esc_html__('%1$d espacios · curso %2$s · hace %3$s', 'area-familias'),
+                            (int) AF_Espacios::contar($ultima),
+                            esc_html(isset($ultima['curso_escolar']) ? $ultima['curso_escolar'] : '—'),
+                            esc_html(human_time_diff((int) $ultima['recibido'], time()))
+                        ); ?>
+                    </p>
+                <?php else : ?>
+                    <p><span class="af-pill af-pill-warn"><?php esc_html_e('Sin datos todavía', 'area-familias'); ?></span></p>
+                <?php endif; ?>
+            </div>
+        <p><button type="submit" class="button button-primary"><?php esc_html_e('Guardar y comprobar la conexión', 'area-familias'); ?></button>
+            <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=af_refresh_espacios'), 'af_refresh_espacios')); ?>"><?php esc_html_e('Actualizar ahora desde el Área de Profesores', 'area-familias'); ?></a></p>
+    </form>
+
 </div>

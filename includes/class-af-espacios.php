@@ -32,6 +32,7 @@ class AF_Espacios {
         add_action('admin_menu', array($this, 'register_menu'), 20);
         add_action('admin_post_af_save_espacios', array($this, 'handle_save'));
         add_action('admin_post_af_refresh_espacios', array($this, 'handle_refresh'));
+        add_action('admin_post_af_save_conexion', array($this, 'handle_save_conexion'));
         add_shortcode('espacios_aula', array($this, 'render_shortcode'));
     }
 
@@ -139,11 +140,7 @@ class AF_Espacios {
         $yes = function ($k) {
             return !empty($_POST[$k]) ? 'yes' : 'no';
         };
-        $key = isset($_POST['api_key']) ? sanitize_text_field(wp_unslash($_POST['api_key'])) : '';
-
         $values = array(
-            'profesores_url'      => isset($_POST['profesores_url']) ? esc_url_raw(trim(wp_unslash($_POST['profesores_url'])), array('https', 'http')) : '',
-            'cache_minutos'       => isset($_POST['cache_minutos']) ? max(5, min(1440, absint($_POST['cache_minutos']))) : 60,
             'espacios_intro'      => isset($_POST['espacios_intro']) ? sanitize_textarea_field(wp_unslash($_POST['espacios_intro'])) : '',
             'espacios_tutor'      => $yes('espacios_tutor'),
             'espacios_foto'       => $yes('espacios_foto'),
@@ -151,21 +148,39 @@ class AF_Espacios {
             'espacios_otros'      => $yes('espacios_otros'),
             'espacios_ayuda'      => $yes('espacios_ayuda'),
         );
+        AF_Ajustes::update($values);
+        AF_Ajustes::flash(__('Guardado.', 'area-familias'));
+        wp_safe_redirect(admin_url('admin.php?page=area-familias-espacios'));
+        exit;
+    }
+
+    /**
+     * Área Familias › Ajustes › Conexión con el Área de Profesores: address, key and
+     * how often the data is refreshed; the connection is checked right away.
+     */
+    public function handle_save_conexion() {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('No tienes permisos para realizar esta acción.', 'area-familias'));
+        }
+        check_admin_referer('af_save_conexion');
+        $key = isset($_POST['api_key']) ? sanitize_text_field(wp_unslash($_POST['api_key'])) : '';
+        $values = array(
+            'profesores_url' => isset($_POST['profesores_url']) ? esc_url_raw(trim(wp_unslash($_POST['profesores_url'])), array('https', 'http')) : '',
+            'cache_minutos'  => isset($_POST['cache_minutos']) ? max(5, min(1440, absint($_POST['cache_minutos']))) : 60,
+        );
         if ($key !== '') {
             $values['api_key'] = $key; // Empty field = keep the saved key.
         }
-
         AF_Ajustes::update($values);
         delete_transient(self::CACHE);
 
-        // Check the connection right away.
         $r = self::get_data(true);
         if ($r['error'] === '') {
             AF_Ajustes::flash(sprintf(__('Guardado. Conexión correcta: %d espacios recibidos del Área de Profesores.', 'area-familias'), self::contar($r['data'])));
         } else {
             AF_Ajustes::flash(__('Guardado, pero la conexión ha fallado: ', 'area-familias') . $r['error'], 'error');
         }
-        wp_safe_redirect(admin_url('admin.php?page=area-familias-espacios'));
+        wp_safe_redirect(admin_url('admin.php?page=area-familias#af-conexion'));
         exit;
     }
 
@@ -180,7 +195,7 @@ class AF_Espacios {
         } else {
             AF_Ajustes::flash($r['error'], 'error');
         }
-        wp_safe_redirect(admin_url('admin.php?page=area-familias-espacios'));
+        wp_safe_redirect(wp_get_referer() ? wp_get_referer() : admin_url('admin.php?page=area-familias-espacios'));
         exit;
     }
 

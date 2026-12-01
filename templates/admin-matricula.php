@@ -108,6 +108,11 @@ foreach ($niveles as $k => $n) {
                         <p class="description"><?php esc_html_e('Formato: una línea por párrafo; «## » al principio para un título, «- » para una lista, «-- » para un guion dentro de un apartado (nunca sale como casilla) y **texto** para negrita. Si vacías el cuadro y guardas, vuelve el texto original.', 'area-familias'); ?></p></td>
                 </tr>
                 <tr>
+                    <th scope="row"><label for="declaracion_privacidad"><?php esc_html_e('Declaración responsable: protección de datos', 'area-familias'); ?></label></th>
+                    <td><textarea class="large-text code" rows="8" id="declaracion_privacidad" name="declaracion_privacidad"><?php echo esc_textarea($m['declaracion_privacidad']); ?></textarea>
+                        <p class="description"><?php esc_html_e('Segunda página de la declaración responsable de la Comunidad de Madrid. Solo se muestra (y se imprime) cuando firma un solo padre, madre o tutor.', 'area-familias'); ?></p></td>
+                </tr>
+                <tr>
                     <th scope="row"><label for="email_titulo"><?php esc_html_e('Asunto del correo con el código', 'area-familias'); ?></label></th>
                     <td><input type="text" class="large-text" id="email_titulo" name="email_titulo" value="<?php echo esc_attr($m['email_titulo']); ?>"></td>
                 </tr>

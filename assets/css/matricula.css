@@ -146,3 +146,9 @@ html:has(.afm), body:has(.afm) { overflow-x: clip; }
 .afm .afm-manif > label { font-weight: 400; }
 .afm .afm-opcional { color: var(--afm-muted); font-size: 13px; }
 .afm .afm-texto li.sub { padding-left: 18px; }
+
+/* Declaración responsable (un solo progenitor) */
+.afm .afm-declaracion { border: 2px solid var(--afm-orange); border-radius: 14px; padding: 6px 16px 10px; margin: 6px 0 16px; background: #fffdf9; }
+.afm .afm-declaracion h3 { color: var(--afm-navy); }
+.afm .afm-declaracion .afm-radios legend { font-weight: 600; }
+.afm .afm-declaracion .afm-radios .afm-check { display: flex; font-size: 14px; margin: 6px 0; }

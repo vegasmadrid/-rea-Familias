@@ -7,6 +7,9 @@
  * - Mis hijos: course, tutor/a and class space of each child.
  * - Mis datos: emergency phone and address of each parent (editable; saved right
  *   away in the Área de Profesores, which notifies the tutor/a and Secretaría).
+ * - Autorizaciones: use of the image and data for the AMPA of each child (what the
+ *   family marked in the enrolment). Giving it is immediate; withdrawing it stays
+ *   "En revisión" until Secretaría confirms it in the Área de Profesores.
  * - Espacios de aula: Google Chat spaces of every class.
  * - Reservar un servicio (AF_Reservas) and Enlaces de interés.
  *
@@ -33,6 +36,7 @@ class AF_Panel {
         add_action('admin_menu', array($this, 'register_menu'), 15);
         add_action('admin_post_af_save_panel', array($this, 'handle_save_panel'));
         add_action('admin_post_af_guardar_datos', array($this, 'handle_guardar_datos'));
+        add_action('admin_post_af_autorizacion', array($this, 'handle_autorizacion'));
     }
 
     public static function servicios_por_defecto() {
@@ -135,6 +139,36 @@ class AF_Panel {
             ), 120);
         }
         wp_safe_redirect($back . '#datos');
+        exit;
+    }
+
+    /* ---------------------------------------------------------------------
+     * Autorizaciones (imagen y AMPA)
+     * ------------------------------------------------------------------- */
+
+    public function handle_autorizacion() {
+        if (!is_user_logged_in()) {
+            wp_safe_redirect(AF_Acceso::get_login_url());
+            exit;
+        }
+        check_admin_referer('af_autorizacion');
+        $user = wp_get_current_user();
+        $back = wp_get_referer() ? preg_replace('/#.*$/', '', wp_get_referer()) : AF_Acceso::get_start_url();
+        $accion = isset($_POST['accion']) ? sanitize_key(wp_unslash($_POST['accion'])) : '';
+        $r = self::api('POST', '/familia/consentimientos', array(
+            'email'     => $user->user_email,
+            'alumno_id' => isset($_POST['alumno_id']) ? absint($_POST['alumno_id']) : 0,
+            'tipo'      => isset($_POST['tipo']) ? sanitize_key(wp_unslash($_POST['tipo'])) : '',
+            'accion'    => in_array($accion, array('revocar', 'autorizar', 'anular'), true) ? $accion : '',
+            'motivo'    => isset($_POST['motivo']) ? sanitize_textarea_field(wp_unslash($_POST['motivo'])) : '',
+        ));
+        if (is_wp_error($r)) {
+            set_transient('af_panel_msg_' . $user->ID, array('type' => 'error', 'text' => $r->get_error_message()), 120);
+        } else {
+            delete_transient(self::cache_key($user->user_email));
+            set_transient('af_panel_msg_' . $user->ID, array('type' => 'ok', 'text' => (string) $r['mensaje']), 120);
+        }
+        wp_safe_redirect($back . '#autorizaciones');
         exit;
     }
 

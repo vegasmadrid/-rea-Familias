@@ -18,6 +18,22 @@ $af_hijo_nombre = array();
 foreach ($af_hijos as $h) {
     $af_hijo_nombre[$h['id']] = $h['nombre'];
 }
+// Autorizaciones (imagen y AMPA) of the children, from the Área de Profesores.
+$af_aut = array_values(array_filter($af_hijos, function ($h) {
+    return !empty($h['consentimientos']);
+}));
+$af_aut_rev = false;
+foreach ($af_aut as $h) {
+    foreach ($h['consentimientos'] as $c) {
+        if ($c['estado'] === 'revision') {
+            $af_aut_rev = true;
+        }
+    }
+}
+$af_prot = $af_ok && isset($familia['proteccion']) ? $familia['proteccion'] : array('plazo_dias' => 3, 'texto' => '');
+$af_fecha = function ($f) {
+    return $f ? date_i18n('j \d\e F \d\e Y', strtotime(substr($f, 0, 10) . ' 12:00:00')) : '';
+};
 $af_iniciales = function ($n) {
     $p = preg_split('/\s+/', trim($n));
     return mb_strtoupper(mb_substr($p[0], 0, 1) . (isset($p[1]) ? mb_substr($p[1], 0, 1) : ''));
@@ -143,6 +159,26 @@ $af_iniciales = function ($n) {
 .afp .afa-fig a { display: block; border: 1px solid var(--afp-line); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 4px 14px rgba(49, 50, 128, .08); }
 .afp .afa-fig img { display: block; width: 100%; height: auto; margin: 0; border: 0; }
 .afp .afa-fig figcaption { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--afp-muted); }
+.afp .afp-auts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.afp .afp-aut { border: 1px solid var(--afp-line); border-top: 4px solid var(--afp-navy); border-radius: 14px; padding: 18px; background: #fff; display: flex; flex-direction: column; gap: 12px; }
+.afp .afp-aut-item { border: 1px solid var(--afp-line); border-left: 4px solid #10b981; border-radius: 12px; padding: 12px 14px; background: var(--afp-bg); }
+.afp .afp-aut-item.is-no { border-left-color: #d64545; }
+.afp .afp-aut-item.is-revision { border-left-color: var(--afp-orange); background: #fff8ec; }
+.afp .afp-aut-item.is-sin { border-left-color: var(--afp-muted); }
+.afp .afp-aut-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.afp .afp-aut-head b { color: var(--afp-ink); font-size: 15px; }
+.afp .afp-aut-estado { font-size: 13px; font-weight: 700; color: var(--afp-navy); white-space: nowrap; }
+.afp .afp-aut-desc { margin: 6px 0; font-size: 13px; color: var(--afp-muted); }
+.afp .afp-aut-info { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #7a4b0f; }
+.afp .afp-aut-form { margin: 0; }
+.afp .afp-aut-form details summary { list-style: none; display: inline-flex; cursor: pointer; }
+.afp .afp-aut-form details summary::-webkit-details-marker { display: none; }
+.afp .afp-aut-form details[open] summary { margin-bottom: 10px; }
+.afp summary.afp-btn { align-items: center; gap: 8px; border-radius: 999px; font-weight: 700; line-height: 1.2; }
+.afp .afp-hijo-aut { font-size: 13px; color: var(--afp-muted); }
+.afp .afp-hijo-aut a { color: var(--afp-navy); font-weight: 700; }
+.afp .is-ghost-sm { background: #fff !important; color: var(--afp-navy) !important; box-shadow: inset 0 0 0 2px var(--afp-navy); font-size: 13px !important; padding: 7px 14px !important; }
+.afp .afp-field textarea { width: 100%; padding: 10px 12px; font-family: inherit; font-size: 14px; border: 2px solid var(--afp-line); border-radius: 12px; margin: 0; }
 @media (max-width: 600px) {
     .afp .afp-head { padding: 20px; }
     .afp .afp-hola { font-size: 23px; }
@@ -178,6 +214,9 @@ $af_iniciales = function ($n) {
     <nav class="afp-tabs" role="tablist">
         <button type="button" class="afp-tab is-active" data-sec="hijos"><?php esc_html_e('Mis hijos', 'area-familias'); ?><?php if ($af_hijos) : ?> <span class="afp-n"><?php echo count($af_hijos); ?></span><?php endif; ?></button>
         <button type="button" class="afp-tab" data-sec="datos"><?php esc_html_e('Mis datos', 'area-familias'); ?><?php if ($sin_telefono) : ?> <span class="afp-n afp-n-alerta">!</span><?php endif; ?></button>
+        <?php if ($af_aut) : ?>
+            <button type="button" class="afp-tab" data-sec="autorizaciones"><?php esc_html_e('Autorizaciones', 'area-familias'); ?><?php if ($af_aut_rev) : ?> <span class="afp-n" title="<?php esc_attr_e('En revisión', 'area-familias'); ?>">⏳</span><?php endif; ?></button>
+        <?php endif; ?>
         <button type="button" class="afp-tab" data-sec="reservar"><?php esc_html_e('Reservar un servicio', 'area-familias'); ?><?php if (!empty($reservar['proximas'])) : ?> <span class="afp-n" title="<?php esc_attr_e('Reservas pendientes', 'area-familias'); ?>"><?php echo (int) $reservar['proximas']; ?></span><?php endif; ?></button>
         <?php if ($enlaces) : ?>
             <button type="button" class="afp-tab" data-sec="enlaces"><?php esc_html_e('Enlaces de interés', 'area-familias'); ?></button>
@@ -224,6 +263,9 @@ $af_iniciales = function ($n) {
                                     <span class="afp-av is-small" aria-hidden="true"><?php echo esc_html($h['tutor']['iniciales']); ?><?php if (!empty($h['tutor']['foto'])) : ?><img src="<?php echo esc_url($h['tutor']['foto']); ?>" alt="" loading="lazy" onerror="this.remove()"><?php endif; ?></span>
                                     <span><?php esc_html_e('Tutor/a', 'area-familias'); ?><b><?php echo esc_html($h['tutor']['nombre']); ?></b></span>
                                 </div>
+                            <?php endif; ?>
+                            <?php if (!empty($h['consentimientos']['imagen'])) : $af_e = $h['consentimientos']['imagen']['estado']; ?>
+                                <div class="afp-hijo-aut">📷 <?php echo esc_html($af_e === 'si' ? __('Uso de la imagen: autorizado', 'area-familias') : ($af_e === 'revision' ? __('Uso de la imagen: retirada en revisión', 'area-familias') : ($af_e === 'no' ? __('Uso de la imagen: no autorizado', 'area-familias') : __('Uso de la imagen: sin indicar', 'area-familias')))); ?> · <a href="#autorizaciones" data-ir="autorizaciones"><?php esc_html_e('Cambiar', 'area-familias'); ?></a></div>
                             <?php endif; ?>
                             <?php if (!empty($h['espacio']['chat_url'])) : ?>
                                 <a class="afp-btn" href="<?php echo esc_url($h['espacio']['chat_url']); ?>" target="_blank" rel="noopener"><?php esc_html_e('Abrir su espacio de aula', 'area-familias'); ?></a>
@@ -274,6 +316,77 @@ $af_iniciales = function ($n) {
             </div>
         <?php endforeach; ?>
     </section>
+
+    <?php if ($af_aut) : ?>
+    <!-- Autorizaciones -->
+    <section class="afp-sec" id="afp-autorizaciones" data-sec="autorizaciones" hidden>
+        <div class="afp-card">
+            <h2 class="afp-h2"><?php esc_html_e('Autorizaciones', 'area-familias'); ?></h2>
+            <p class="afp-sub"><?php esc_html_e('Lo que autorizasteis en la matrícula sobre el uso de la imagen de vuestros hijos y la cesión de datos al AMPA. Sigue vigente cada curso hasta que lo cambiéis aquí.', 'area-familias'); ?></p>
+            <div class="afp-nota">
+                <?php esc_html_e('Dar una autorización es inmediato. Si retiráis una autorización, secretaría la revisa y la confirma en unos días (para que dé tiempo a avisar a su tutor o tutora); mientras tanto ya no se le sacará en fotos. Retirarla no afecta a lo que ya se publicó legalmente, pero podéis pedir a secretaría que se retire alguna foto concreta.', 'area-familias'); ?>
+                <?php if (!empty($af_prot['texto'])) : ?><br><br><?php echo esc_html($af_prot['texto']); ?><?php endif; ?>
+            </div>
+            <div class="afp-auts">
+                <?php foreach ($af_aut as $h) : ?>
+                    <article class="afp-aut">
+                        <div class="afp-hijo-top">
+                            <span class="afp-av" aria-hidden="true"><?php echo esc_html($af_iniciales($h['nombre'])); ?></span>
+                            <div>
+                                <div class="afp-hijo-nombre"><?php echo esc_html($h['nombre']); ?></div>
+                                <div class="afp-hijo-curso"><?php echo esc_html($h['curso_label']); ?></div>
+                            </div>
+                        </div>
+                        <?php foreach ($h['consentimientos'] as $tipo => $c) : ?>
+                            <div class="afp-aut-item is-<?php echo esc_attr($c['estado']); ?>">
+                                <div class="afp-aut-head">
+                                    <b><?php echo esc_html($c['label']); ?></b>
+                                    <span class="afp-aut-estado">
+                                        <?php
+                                        $af_lbl = array(
+                                            'si'       => '✅ ' . __('Autorizado', 'area-familias'),
+                                            'no'       => '⛔ ' . __('No autorizado', 'area-familias'),
+                                            'revision' => '⏳ ' . __('Retirada en revisión', 'area-familias'),
+                                            'sin'      => '⚪ ' . __('Sin indicar', 'area-familias'),
+                                        );
+                                        echo esc_html(isset($af_lbl[$c['estado']]) ? $af_lbl[$c['estado']] : $c['estado']);
+                                        ?>
+                                    </span>
+                                </div>
+                                <p class="afp-aut-desc"><?php echo esc_html($c['desc']); ?></p>
+                                <?php if ($c['estado'] === 'revision') : ?>
+                                    <p class="afp-aut-info"><?php printf(esc_html__('Pedisteis retirarla el %1$s. Secretaría la confirmará como tarde el %2$s.', 'area-familias'), esc_html($af_fecha($c['pedido'])), esc_html($af_fecha($c['plazo']))); ?></p>
+                                <?php elseif (!empty($c['desde'])) : ?>
+                                    <p class="afp-aut-info"><?php printf(esc_html__('Desde el %s.', 'area-familias'), esc_html($af_fecha($c['desde']))); ?></p>
+                                <?php endif; ?>
+                                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="afp-aut-form">
+                                    <input type="hidden" name="action" value="af_autorizacion">
+                                    <input type="hidden" name="alumno_id" value="<?php echo (int) $h['id']; ?>">
+                                    <input type="hidden" name="tipo" value="<?php echo esc_attr($tipo); ?>">
+                                    <?php wp_nonce_field('af_autorizacion'); ?>
+                                    <?php if ($c['estado'] === 'si') : ?>
+                                        <details>
+                                            <summary class="afp-btn is-ghost-sm"><?php esc_html_e('Retirar la autorización', 'area-familias'); ?></summary>
+                                            <div class="afp-field">
+                                                <label for="afp-mot-<?php echo (int) $h['id'] . '-' . esc_attr($tipo); ?>"><?php esc_html_e('Motivo (opcional)', 'area-familias'); ?></label>
+                                                <textarea id="afp-mot-<?php echo (int) $h['id'] . '-' . esc_attr($tipo); ?>" name="motivo" rows="2"></textarea>
+                                            </div>
+                                            <button type="submit" name="accion" value="revocar" class="afp-btn" data-confirm="<?php echo esc_attr(sprintf(__('¿Retirar la autorización «%1$s» de %2$s? Secretaría lo revisará y os avisaremos por correo.', 'area-familias'), $c['label'], $h['nombre'])); ?>"><?php esc_html_e('Confirmar: retirar', 'area-familias'); ?></button>
+                                        </details>
+                                    <?php elseif ($c['estado'] === 'revision') : ?>
+                                        <button type="submit" name="accion" value="anular" class="afp-btn is-ghost-sm" data-confirm="<?php esc_attr_e('¿Anular la petición? La autorización seguirá vigente.', 'area-familias'); ?>"><?php esc_html_e('Anular mi petición', 'area-familias'); ?></button>
+                                    <?php else : ?>
+                                        <button type="submit" name="accion" value="autorizar" class="afp-btn" data-confirm="<?php echo esc_attr(sprintf(__('¿Dar la autorización «%1$s» de %2$s? Es efectiva desde ahora y podéis retirarla cuando queráis.', 'area-familias'), $c['label'], $h['nombre'])); ?>"><?php esc_html_e('Dar la autorización', 'area-familias'); ?></button>
+                                    <?php endif; ?>
+                                </form>
+                            </div>
+                        <?php endforeach; ?>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+    <?php endif; ?>
 
     <!-- Reservar un servicio -->
     <section class="afp-sec" id="afp-reservar" data-sec="reservar" hidden>
@@ -335,6 +448,12 @@ $af_iniciales = function ($n) {
             history.replaceState(null, '', '#' + b.getAttribute('data-ir'));
             var t = root.querySelector('.afp-tabs');
             if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+    // Confirmation of the authorisation changes.
+    root.querySelectorAll('[data-confirm]').forEach(function (b) {
+        b.addEventListener('click', function (e) {
+            if (!window.confirm(b.getAttribute('data-confirm'))) { e.preventDefault(); }
         });
     });
     // #ayuda-xxx (a section of the help) opens the Ayuda tab and scrolls to it.

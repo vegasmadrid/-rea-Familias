@@ -22,6 +22,7 @@ $afa_secciones = array(
     'entrar'    => __('Entrar en el Área de Familias', 'area-familias'),
     'hijos'     => __('Mis hijos', 'area-familias'),
     'datos'     => __('Mis datos', 'area-familias'),
+    'autorizaciones' => __('Autorizaciones (imagen y AMPA)', 'area-familias'),
     'reservar'  => __('Reservar un servicio', 'area-familias'),
     'reservas'  => __('Ver o anular mis reservas', 'area-familias'),
     'espacios'  => __('Espacios de aula (Google Chat)', 'area-familias'),
@@ -84,6 +85,18 @@ $afa_h = function ($k) use ($afa_secciones, $afa_n) {
         </ol>
         <?php $afa_fig('datos', __('«Mis datos»: teléfono de emergencia y dirección de cada padre o madre.', 'area-familias')); ?>
         <div class="afa-nota"><?php esc_html_e('Si falta algún teléfono de emergencia, al entrar verás un aviso naranja con el botón «Completar mis datos». Para cambiar otros datos (nombre, DNI, cuenta del banco…), habla con Secretaría.', 'area-familias'); ?></div>
+    </section>
+
+    <section class="afa-sec" id="ayuda-autorizaciones">
+        <?php $afa_h('autorizaciones'); ?>
+        <p><?php esc_html_e('Aquí veis lo que autorizasteis en la matrícula sobre el uso de la imagen de cada hijo (fotos y vídeos en los espacios de aula, la web, las redes sociales, orlas, anuarios y revistas del colegio) y la cesión de sus datos al AMPA. No hay que volver a firmarlo cada curso: sigue vigente hasta que lo cambiéis.', 'area-familias'); ?></p>
+        <ol>
+            <li><?php esc_html_e('Pulsa «Autorizaciones».', 'area-familias'); ?></li>
+            <li><?php esc_html_e('Para retirar una autorización, pulsa «Retirar la autorización», escribe el motivo si quieres y pulsa «Confirmar: retirar». Queda «En revisión»: secretaría la confirma en unos días para que dé tiempo a avisar al tutor o la tutora. Mientras tanto ya no se le sacará en fotos. Os avisamos por correo.', 'area-familias'); ?></li>
+            <li><?php esc_html_e('Si os habéis equivocado, mientras está en revisión podéis pulsar «Anular mi petición».', 'area-familias'); ?></li>
+            <li><?php esc_html_e('Para dar una autorización que no estaba dada, pulsa «Dar la autorización». Es efectiva desde ese momento.', 'area-familias'); ?></li>
+        </ol>
+        <div class="afa-nota"><?php esc_html_e('Retirar la autorización no afecta a lo que ya se publicó legalmente, pero podéis pedir a secretaría que se retire una foto concreta.', 'area-familias'); ?></div>
     </section>
 
     <section class="afa-sec" id="ayuda-reservar">
